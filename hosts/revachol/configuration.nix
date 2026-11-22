@@ -1,9 +1,4 @@
-{
-  catalog,
-  config,
-  pkgs,
-  ...
-}:
+{ catalog, pkgs, ... }:
 
 let
   modulesRoot = ../../modules/nixos;
@@ -34,19 +29,45 @@ in
     #Related to USB PD, should be fine to disable to remove error in logs on boot
     blacklistedKernelModules = [
       "ucsi_acpi"
-      "r8169"
+      # "r8169"
     ];
-    initrd.kernelModules = [ "r8125" ];
-    extraModulePackages = [ config.boot.kernelPackages.r8125 ];
-    kernelModules = [ "r8125" ];
+    # initrd.kernelModules = [ "r8125" ];
+    # extraModulePackages = [ config.boot.kernelPackages.r8125 ];
+    # kernelModules = [ "r8125" ];
+    # loader = {
+    #   efi.canTouchEfiVariables = true;
+    #   systemd-boot.enable = true;
+    # };
     loader = {
-      efi.canTouchEfiVariables = true;
-      systemd-boot.enable = true;
+      efi = {
+        canTouchEfiVariables = true;
+        efiSysMountPoint = "/boot";
+      };
+      grub = {
+        enable = true;
+        efiSupport = true;
+        device = "nodev";
+        useOSProber = true;
+        extraConfig = /*bash*/ ''
+          # Detect if drive exists to determine OS to boot
+          search --fs-uuid --set switch_drive 1980-01-01-00-00-00-00
+
+          if [ "''${switch_drive}" ] ; then
+            # Boot Windows
+            set default="2"
+          else
+            # Boot Linux
+            set default="0"
+          fi
+        '';
+      };
+      timeout = 0;
     };
     kernelPackages = pkgs.linuxPackages_latest;
-    extraModprobeConfig = ''
-      options r8125 aspm=0 eee_enable=0 s5wol=0
-    '';
+    kernelParams = [ "pcie_aspm=off" ];
+    # extraModprobeConfig = ''
+    # options r8125 aspm=0 eee_enable=0 s5wol=0
+    # '';
   };
 
   powerManagement.scsiLinkPolicy = "max_performance";
@@ -59,7 +80,6 @@ in
       settings = {
         device = {
           "wifi.scan-rand-mac-address" = "no";
-          "ethernet.properties" = "eee=0";
         };
       };
     };
@@ -87,35 +107,41 @@ in
     description = "Fix ethernet throttling by disabling EEE and Tx Flow Control";
     wantedBy = [ "network-pre.target" ];
     before = [ "network.target" ];
-    bindsTo = [ "sys-subsystem-net-devices-eth10s0.device" ];
+    bindsTo = [ "sys-subsystem-net-devices-enp10s0.device" ];
 
     serviceConfig = {
       Type = "oneshot";
       User = "root";
       ExecStart = [
+        # Disable Flow Control
         "${pkgs.ethtool}/bin/ethtool -A enp10s0 rx on tx off"
-        "${pkgs.ethtool}/bin/ethtool -A enp19s0f4u1 rx on tx off"
+        # Disable Energy Efficient Ethernet
         "${pkgs.ethtool}/bin/ethtool --set-eee enp10s0 eee off"
-        "${pkgs.ethtool}/bin/ethtool --set-eee enp19s0f4u1 eee off"
+        # 2. ADD THESE: Disable TSO and GSO which throttle r8169 throughput
+        "${pkgs.ethtool}/bin/ethtool -K enp10s0 tso off gso off"
+        # Set max hardware ring buffers for transmission and receive blocks
+        "${pkgs.ethtool}/bin/ethtool -G enp10s0 rx 4096 tx 4096 || true"
+        # Force off EEE power downs
+        "${pkgs.ethtool}/bin/ethtool --set-eee enp10s0 eee off || true"
       ];
     };
   };
 
   services = {
     xserver.videoDrivers = [ "amdgpu" ];
-    ollama = {
-      enable = true;
-      package = pkgs.ollama-rocm;
-      # Force RDNA3 architecture identification for the 7900 XTX
-      environmentVariables = {
-        HSA_OVERRIDE_GFX_VERSION = "11.0.0";
-      };
-      rocmOverrideGfx = "11.0.0";
-    };
-    open-webui = {
-      enable = true;
-      port = 8912;
-    };
+    # ollama = {
+    #   enable = true;
+    #   package = pkgs.ollama-rocm;
+    #   # Force RDNA3 architecture identification for the 7900 XTX
+    #   environmentVariables = {
+    #     HSA_OVERRIDE_GFX_VERSION = "11.0.0";
+    #   };
+    #   rocmOverrideGfx = "11.0.0";
+    # };
+    # open-webui = {
+    #   enable = true;
+    #   port = 8912;
+    # };
   };
 
   environment.systemPackages = with pkgs; [
