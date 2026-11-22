@@ -1,6 +1,7 @@
 {
   catalog,
   inputs,
+  lib,
   pkgs,
   ...
 }:
@@ -42,7 +43,7 @@ let
     game: artworks:
     builtins.mapAttrs (name: _value: fetchFromNas "${game}/${name}.png" artworks.${name}) artworks;
 
-  nikkeDWProton = customDWProtonVersion "dwproton-11.0-16" "sha256-fNAT/PRoWE5WcjGmoZYjPXx+wF0rlKuUXWQk0+P7s7U=";
+  nikkeDWProton = customDWProtonVersion "dwproton-11.0-17" "sha256-58pd22pNMz+lyp7xYn/nxE6Kere4gh3OiHUwuGsoXfk=";
   nikkeLauncherPath = "/home/justin/.steam/root/steamapps/compatdata/3280867713/pfx/drive_c/NIKKE/Launcher";
 in
 {
@@ -80,14 +81,15 @@ in
         name = "A Game About Chopping Trees";
         compatTool = pkgs.proton-ge-bin;
       };
-      "1091500" = {
-        name = "Cyberpunk 2077";
-        env = {
-          PROTON_ENABLE_WAYLAND = 1;
-          PROTON_ENABLE_HDR = 1;
+      "1091500" =
+        let
+          cpArgs = "--launcher-skip --intro-skip";
+        in
+        {
+          name = "Cyberpunk 2077";
+          rawLaunchOptions = "sh -c 'if [ -n \"$GAMESCOPE_WAYLAND_DISPLAY\" ]; then PROTON_ENABLE_WAYLAND=1 PROTON_ENABLE_HDR=1 \"$@\" ${cpArgs}; else \"$@\" ${cpArgs}; fi' -- %command%";
+          compatTool = pkgs.proton-ge-bin;
         };
-        args = [ "--launcher-skip" ];
-      };
     };
     nonSteamApps = {
       "Goddess of Victory: NIKKE" = {

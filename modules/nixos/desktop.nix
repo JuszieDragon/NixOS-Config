@@ -52,6 +52,7 @@
       mpv
       neovim
       orca-slicer
+      piper
       pulseaudio
       qimgv
       restic
@@ -117,11 +118,11 @@
       # Stop the non-uwsm version of Niri from showing in the greeter
       sessionPackages = lib.mkForce [ ];
     };
-    gnome.gnome-keyring.enable = true;
     dbus.packages = with pkgs; [
       gnome-keyring
       gcr_4
     ];
+    gnome.gnome-keyring.enable = true;
     pipewire = {
       enable = true;
       alsa = {
@@ -138,6 +139,7 @@
         cups-browsed
       ];
     };
+    ratbagd.enable = true;
     udisks2.enable = true;
 
     # To build crosspoint
