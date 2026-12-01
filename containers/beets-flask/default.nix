@@ -24,7 +24,7 @@ lib.mkIf cfg.isEnabled {
 
   virtualisation.oci-containers.containers = {
     beets-flask = {
-      image = "pspitzner/beets-flask:v1.2.1";
+      image = "docker.io/metasauce/beets-flask:v2.0.0";
       ports = [ "${cfg.portString}:5001" ];
       environment = {
         TZ = "Australia/Hobart";
