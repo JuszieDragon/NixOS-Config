@@ -1,7 +1,6 @@
 {
   catalog,
   inputs,
-  lib,
   pkgs,
   ...
 }:
@@ -118,16 +117,18 @@ in
       #   compatTool = nikkeDWProton;
       #   allowOverlay = false;
       # };
-      "Katawa Shoujo: Re-Engineered" = {
-        target = pkgs.katawa-shoujo-re-engineered;
-        artwork = buildArtwork "Katawa_Shoujo_Re-Engineered" {
-          cover = "sha256-XnOi9YEUsvU0RBRu02YbgRQrEJhVue6yI3t8iVv0npo=";
-          header = "sha256-/3ebfa83n8RwvvNv9RtibRokHy7zQD+hDcKOAnTBHEo=";
-          hero = "sha256-TxvCHvggRyZuFl6kPhrSp85oFMVY2Ilh2x3UYK0sEJM=";
-          logo = "sha256-FsobjwJzqwWFSAi2DDwh7csaiwj7pcX8/gD4AVmhxsE=";
-          icon = "sha256-6ZDOXAQAP/JiJY2Zl5MVccfGj/sHRzjMadGz/p5eLqA=";
-        };
-      };
+
+      # V2.0.5 broken due to bad translation file, next release will contain fix
+      # "Katawa Shoujo: Re-Engineered" = {
+      #   target = pkgs.katawa-shoujo-re-engineered;
+      #   artwork = buildArtwork "Katawa_Shoujo_Re-Engineered" {
+      #     cover = "sha256-XnOi9YEUsvU0RBRu02YbgRQrEJhVue6yI3t8iVv0npo=";
+      #     header = "sha256-/3ebfa83n8RwvvNv9RtibRokHy7zQD+hDcKOAnTBHEo=";
+      #     hero = "sha256-TxvCHvggRyZuFl6kPhrSp85oFMVY2Ilh2x3UYK0sEJM=";
+      #     logo = "sha256-FsobjwJzqwWFSAi2DDwh7csaiwj7pcX8/gD4AVmhxsE=";
+      #     icon = "sha256-6ZDOXAQAP/JiJY2Zl5MVccfGj/sHRzjMadGz/p5eLqA=";
+      #   };
+      # };
     };
   };
 }

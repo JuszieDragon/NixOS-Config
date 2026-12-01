@@ -67,6 +67,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nixflix = {
+      url = "github:kiriwalawren/nixflix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     a2o4-server = {
       # url = "path:/home/justin/Repos/personal/A2O4/A2O4-Server-RS";
       url = "github:JuszieDragon/A2O4-Server-RS";
@@ -112,10 +117,11 @@
       kosync,
       niri,
       nix-on-droid,
+      nixarr,
+      nixflix,
       nixpkgs,
       nixpkgs-master,
       nixpkgs-patcher,
-      nixarr,
       steam-asahi,
       treefmt-nix,
       ...
@@ -231,6 +237,7 @@
             modules = [
               niri.nixosModules.niri
               a2o4-server.nixosModules.default
+              nixflix.nixosModules.default
 
               { nixpkgs.overlays = [ niri.overlays.niri ]; }
             ]

@@ -27,6 +27,7 @@ in
           settings = {
             "browser.toolbars.bookmarks.visibility" = "always";
             "browser.nova.enabled" = false;
+            "dom.webserial.enabled" = true;
             "extensions.langpacks.signatures.required" = false;
             "media.hardwaremediakeys.enabled" = false;
             "signon.rememberSignons" = false;

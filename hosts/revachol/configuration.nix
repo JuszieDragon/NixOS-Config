@@ -7,6 +7,7 @@ let
     /desktop.nix
     /feishin.nix
     /gaming.nix
+    /podman.nix
     /scrcpy.nix
     /webhook.nix
     /wireguard.nix
@@ -48,7 +49,7 @@ in
         efiSupport = true;
         device = "nodev";
         useOSProber = true;
-        extraConfig = /*bash*/ ''
+        extraConfig = /* bash */ ''
           # Detect if drive exists to determine OS to boot
           search --fs-uuid --set switch_drive 1980-01-01-00-00-00-00
 
@@ -103,6 +104,8 @@ in
     };
   };
 
+  users.users.justin.extraGroups = [ "dialout" ];
+
   systemd.services.fix-ethernet-speeds = {
     description = "Fix ethernet throttling by disabling EEE and Tx Flow Control";
     wantedBy = [ "network-pre.target" ];
@@ -155,6 +158,12 @@ in
     enable = true;
     capSysNice = true;
   };
+
+  services.udev.extraRules = ''
+    # MOONDROP USB & HID access for WebUSB / WebHID (Sound-Tuning Tool)
+    SUBSYSTEM=="usb", ATTRS{idVendor}=="35d8", TAG+="uaccess"
+    KERNEL=="hidraw*", ATTRS{idVendor}=="35d8", TAG+="uaccess"
+  '';
 
   system.stateVersion = "25.11"; # Did you read the comment?
 }
