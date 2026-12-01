@@ -43,6 +43,16 @@ lib.mkIf cfg.isEnabled {
         client = "sftp";
         # uses_koreader = false;
       }
+      {
+        name = "Kindle";
+        ip = "192.168.2.6";
+        port = 2222;
+        username = "root";
+        password = "";
+        client = "sftp";
+        upload_dir = "/mnt/us/documents/fanfics";
+        # uses_koreader = true;
+      }
     ];
     fandom_map = {
       "Fallout 4" = "Fallout";
