@@ -37,6 +37,30 @@ lib.mkIf cfg.isEnabled {
     cert = secrets.syncthing-cert.path;
     settings = {
       gui.user = "justin";
+      devices = {
+        "revachol" = {
+          id = catalog.hosts.revachol.syncthingId;
+        };
+        "eden" = {
+          id = catalog.hosts.eden.syncthingId;
+        };
+        "soul-matrix" = {
+          id = catalog.hosts.soul-matrix.syncthingId;
+        };
+      };
+      folders = {
+        "prism-launcher-instances" = {
+          devices = [
+            "revachol"
+            "eden"
+            "soul-matrix"
+          ];
+          ignorePatterns = [
+            ".gitignore"
+            "**.log"
+          ];
+        };
+      };
     };
   };
 
