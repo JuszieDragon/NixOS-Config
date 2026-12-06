@@ -32,7 +32,10 @@ _: {
         open-fullscreen = true;
       }
       {
-        matches = [ { app-id = "steam_app_3280867713"; } ];
+        matches = [
+          { title = "NIKKE"; }
+          { app-id = "steam_proton"; }
+        ];
         open-on-workspace = "Nikke";
         open-fullscreen = true;
       }
