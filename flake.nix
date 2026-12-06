@@ -268,6 +268,11 @@
                       };
                     });
                   })
+                  (_final: prev: {
+                    fex = prev.fex.overrideAttrs (old: {
+                      patches = prev.lib.unique (old.patches or []);
+                    });
+                  })
                 ];
               }
             ]
