@@ -49,7 +49,15 @@
       gnome-disk-utility
       localsend
       usbutils
-      mpv
+      (mpv.override {
+        mpv-unwrapped = mpv-unwrapped.override {
+          ffmpeg = ffmpeg-full;
+          cddaSupport = true;
+          bluraySupport = true;
+          # Use libbluray-full (or override libbluray) for commercial/encrypted discs
+          libbluray = libbluray-full;
+        };
+      })
       neovim
       orca-slicer
       piper
@@ -64,6 +72,7 @@
       vesktop
       xwayland-satellite
 
+      kdePackages.audiocd-kio
       kdePackages.ark
       kdePackages.dolphin
       kdePackages.dolphin-plugins
