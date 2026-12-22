@@ -263,7 +263,7 @@ rec {
       enable = true;
       hosts = [ "soul-matrix" ];
       port = 5555;
-      reverseProxy = external;
+      reverseProxy = "external";
     };
 
     restic-server = {
