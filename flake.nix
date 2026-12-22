@@ -80,6 +80,8 @@
 
     treefmt-nix.url = "github:numtide/treefmt-nix";
 
+    tangled.url = "git+https://tangled.org/did:plc:j5hmlfdrwkvtxm7cjmu7j2is";
+
     nixpkgs-patcher.url = "github:gepbird/nixpkgs-patcher";
     nixpkgs-patch-qbittorrent = {
       url = "https://github.com/NixOS/nixpkgs/compare/master...JuszieDragon:nixpkgs:qbittorrent-categories.diff";
@@ -123,6 +125,7 @@
       nixpkgs-master,
       nixpkgs-patcher,
       steam-asahi,
+      tangled,
       treefmt-nix,
       ...
     }@inputs:
@@ -207,6 +210,7 @@
               a2o4-server.nixosModules.default
               kosync.nixosModules.${system}.default
               nixarr.nixosModules.default
+              tangled.nixosModules.knot-rs
             ]
             ++ default-modules "soul-matrix" system catalog;
 

@@ -60,4 +60,6 @@ list [
   "soul-matrix-syncthing-cert"
   "revachol-syncthing-key"
   "revachol-syncthing-cert"
+
+  "tangled-knot"
 ]

@@ -259,6 +259,12 @@ rec {
       port = 28981;
       reverseProxy = "internal";
     };
+    tangled = {
+      enable = true;
+      hosts = [ "soul-matrix" ];
+      port = 5555;
+      reverseProxy = external;
+    };
 
     restic-server = {
       enable = true;
