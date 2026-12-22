@@ -7,7 +7,7 @@
 }:
 let
   inherit (catalog) domain;
-  cfg = catalog.services.tangled;
+  cfg = catalog.services.knot;
   stateDir = "/state/tangled/knot";
 in
 lib.mkIf cfg.isEnabled {
