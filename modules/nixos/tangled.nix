@@ -9,6 +9,7 @@ let
   inherit (catalog) domain;
   cfg = catalog.services.knot;
   stateDir = "/state/tangled/knot";
+  caddyHostIp = catalog.hosts.${builtins.head catalog.services.caddy.hosts}.ip;
 in
 lib.mkIf cfg.isEnabled {
   age.secrets = {
@@ -22,8 +23,16 @@ lib.mkIf cfg.isEnabled {
     settings = {
       server = {
         hostname = "knot.${domain}";
-        admins = [ "did:plc:qoleschg3zehryehmlnjqivi" ];
-        listen_addr = "127.0.0.1:${cfg.portString}";
+        admins = [ "did:plc:wcu22yhcbjjbl7jj7jk7aqzc" ];
+        listen_addr = "0.0.0.0:${cfg.portString}";
+      };
+      xrpc = {
+        trusted_proxy_header = "x-forwarded-for";
+        trusted_proxies = [
+          "127.0.0.1"
+          "::1"
+          caddyHostIp
+        ];
       };
       atproto.plc_directory = "https://plc.directory";
       lfs.store_path = stateDir + "/lfs";
