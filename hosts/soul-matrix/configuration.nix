@@ -45,7 +45,7 @@ in
     kernelModules = [ "r8169" ]; # Explicitly load the native driver instead
 
     # Disable Active State Power Management at the kernel level for network stability
-    kernelParams = [ "pcie_aspm=off" ];
+    kernelParams = [ "pcie_aspm=off" "zfs.zfs_arc_max=4294967296" ];
   };
 
   hardware = {
