@@ -26,6 +26,9 @@ lib.mkIf cfg.isEnabled {
         admins = [ "did:plc:wcu22yhcbjjbl7jj7jk7aqzc" ];
         listen_addr = "0.0.0.0:${cfg.portString}";
       };
+      git = {
+        object_format = "sha1";
+      };
       xrpc = {
         trusted_proxy_header = "x-forwarded-for";
         trusted_proxies = [
