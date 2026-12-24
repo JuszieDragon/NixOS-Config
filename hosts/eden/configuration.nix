@@ -67,6 +67,8 @@ in
     openal
     libglvnd
     mesa
+
+    inputs.tangled.packages.${pkgs.stdenv.hostPlatform.system}.cli
   ];
 
   programs = {
@@ -113,6 +115,23 @@ in
     };
     upower.enable = true;
     power-profiles-daemon.enable = true;
+    pipewire = {
+      enable = true;
+      # Opens UDP ports 6001-6002 if your firewall is enabled
+      raopOpenFirewall = true;
+
+      extraConfig.pipewire."10-airplay" = {
+        "context.modules" = [
+          {
+            name = "libpipewire-module-raop-discover";
+            # Optional: uncomment and increase if you hear dropouts or glitches
+            # args = {
+            #   "raop.latency.ms" = 500;
+            # };
+          }
+        ];
+      };
+    };
   };
 
   system.stateVersion = "26.11"; # Did you read the comment?

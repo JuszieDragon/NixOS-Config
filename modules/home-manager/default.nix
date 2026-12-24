@@ -45,6 +45,7 @@
       settings.user = {
         name = "Juszie Dragon";
         email = "justin.h.j.johnson@gmail.com";
+        init.defaultBranch = "main";
       };
     };
     tmux = {

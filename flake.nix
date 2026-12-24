@@ -80,7 +80,7 @@
 
     treefmt-nix.url = "github:numtide/treefmt-nix";
 
-    tangled.url = "git+https://tangled.org/did:plc:j5hmlfdrwkvtxm7cjmu7j2is";
+    tangled.url = "git+https://tangled.org/core";
 
     nixpkgs-patcher.url = "github:gepbird/nixpkgs-patcher";
     nixpkgs-patch-qbittorrent = {
