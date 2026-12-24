@@ -1,11 +1,11 @@
-{ config, pkgs-master, ... }:
+{ config, pkgs, ... }:
 let
-  isAarch64 = pkgs-master.stdenv.hostPlatform.isAarch64;
+  isAarch64 = pkgs.stdenv.hostPlatform.isAarch64;
 in
 {
   programs.firefox = {
     enable = true;
-    package = if isAarch64 then pkgs-master.firefox else pkgs-master.firefox-devedition;
+    package = if isAarch64 then pkgs.firefox else pkgs.firefox-devedition;
     configPath = "${config.xdg.configHome}/mozilla/firefox";
 
     policies = {
@@ -54,7 +54,7 @@ in
                   }
                 ];
 
-                icon = "${pkgs-master.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
+                icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
                 definedAliases = [ "@np" ];
               };
               "Nix Options" = {
@@ -70,7 +70,7 @@ in
                   }
                 ];
 
-                icon = "${pkgs-master.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
+                icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
                 definedAliases = [ "@no" ];
               };
               "ProtonDB" = {

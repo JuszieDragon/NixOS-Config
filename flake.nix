@@ -3,7 +3,6 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-master.url = "github:nixos/nixpkgs/master";
 
     nix-on-droid = {
       url = "github:nix-community/nix-on-droid";
@@ -84,11 +83,11 @@
 
     nixpkgs-patcher.url = "github:gepbird/nixpkgs-patcher";
     nixpkgs-patch-qbittorrent = {
-      url = "https://github.com/NixOS/nixpkgs/compare/master...JuszieDragon:nixpkgs:qbittorrent-categories.diff";
+      url = "https://github.com/NixOS/nixpkgs/compare/nixos-unstable...JuszieDragon:nixpkgs:qbittorrent-categories.diff";
       flake = false;
     };
     nixpkgs-patch-yarr = {
-      url = "https://github.com/NixOS/nixpkgs/compare/master...JuszieDragon:nixpkgs:yarr-db-path-and-user.diff";
+      url = "https://github.com/NixOS/nixpkgs/compare/nixos-unstable...JuszieDragon:nixpkgs:yarr-db-path-and-user.diff";
       flake = false;
     };
     nixpkgs-patch-kavita-groups = {
@@ -101,10 +100,12 @@
     extra-substituters = [
       "https://nix-community.cachix.org"
       "https://noctalia.cachix.org"
+      "https://cache.nixos.org?priority=10"
     ];
     extra-trusted-public-keys = [
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
     ];
   };
 
@@ -122,7 +123,6 @@
       nixarr,
       nixflix,
       nixpkgs,
-      nixpkgs-master,
       nixpkgs-patcher,
       steam-asahi,
       tangled,
@@ -146,36 +146,20 @@
           inherit (nixpkgs) lib;
           inherit host;
         };
-      default-modules =
-        hostname: system: catalog:
-        let
-          # for firefox-devedition as mozilla only keeps the latest binary and unstable can lag behind a bit on updating to latest
-          pkgs-master = import nixpkgs-master {
-            inherit system;
-            confog.allowUnfree = true;
+      default-modules = hostname: _system: catalog: [
+        agenix.nixosModules.default
+
+        home-manager.nixosModules.home-manager
+        {
+          home-manager = {
+            useGlobalPkgs = true;
+            users."justin" = ./hosts/${hostname}/home.nix;
+            extraSpecialArgs = { inherit inputs catalog hostname; };
           };
-        in
-        [
-          agenix.nixosModules.default
+        }
 
-          home-manager.nixosModules.home-manager
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              users."justin" = ./hosts/${hostname}/home.nix;
-              extraSpecialArgs = {
-                inherit
-                  inputs
-                  catalog
-                  pkgs-master
-                  hostname
-                  ;
-              };
-            };
-          }
-
-          ./hosts/${hostname}/configuration.nix
-        ];
+        ./hosts/${hostname}/configuration.nix
+      ];
     in
     {
       formatter = eachSystem (system: treefmtEval.${system}.config.build.wrapper);
@@ -243,7 +227,17 @@
               a2o4-server.nixosModules.default
               nixflix.nixosModules.default
 
-              { nixpkgs.overlays = [ niri.overlays.niri ]; }
+              {
+                nixpkgs.overlays = [
+                  niri.overlays.niri
+                  (_final: prev: {
+                    libbluray = prev.libbluray.override {
+                      withAACS = true;
+                      withBDplus = true;
+                    };
+                  })
+                ];
+              }
             ]
             ++ (default-modules "revachol" system catalog);
 

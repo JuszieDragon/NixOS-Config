@@ -71,6 +71,13 @@ in
     # '';
   };
 
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 16 * 1024; # 16 GiB (in MiB)
+    }
+  ];
+
   powerManagement.scsiLinkPolicy = "max_performance";
 
   networking = {
@@ -148,7 +155,6 @@ in
   };
 
   environment.systemPackages = with pkgs; [
-    faugus-launcher
     hydrus
     libreoffice-qt
     prismlauncher

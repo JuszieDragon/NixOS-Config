@@ -3,6 +3,7 @@
 
   programs.lazyvim = {
     enable = true;
+    ignoreBuildNotifications = true;
 
     extras = {
       dap.core.enable = true;
