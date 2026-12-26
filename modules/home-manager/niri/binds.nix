@@ -137,6 +137,20 @@
       repeat = false;
     };
 
+    "Print" = {
+      action = screenshot;
+      repeat = false;
+    };
+    "Ctrl+Print" = {
+      action = screenshot-screen;
+      repeat = false;
+    };
+    "Alt+Print" = {
+      action = screenshot-window;
+      repeat = false;
+    };
+
+
     "Mod+Left".action.focus-column-left = [ ];
     "Mod+H".action.focus-column-left = [ ];
     "Mod+Right".action.focus-column-right = [ ];
