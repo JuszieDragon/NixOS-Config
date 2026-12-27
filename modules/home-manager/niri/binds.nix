@@ -150,7 +150,6 @@
       repeat = false;
     };
 
-
     "Mod+Left".action.focus-column-left = [ ];
     "Mod+H".action.focus-column-left = [ ];
     "Mod+Right".action.focus-column-right = [ ];
