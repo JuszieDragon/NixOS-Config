@@ -252,7 +252,25 @@
     },
     "flake-utils_4": {
       "inputs": {
-        "systems": "systems_5"
+        "systems": "systems_4"
+      },
+      "locked": {
+        "lastModified": 1794427683,
+        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "cd489559845d81f673a12885576016c65cbe9363",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "flake-utils_5": {
+      "inputs": {
+        "systems": "systems_6"
       },
       "locked": {
         "lastModified": 1731533236,
@@ -287,7 +305,7 @@
     },
     "gomod2nix": {
       "inputs": {
-        "flake-utils": "flake-utils_4",
+        "flake-utils": "flake-utils_5",
         "nixpkgs": [
           "tangled",
           "nixpkgs"
@@ -469,6 +487,28 @@
         "type": "github"
       }
     },
+    "nikke-advise-answers": {
+      "inputs": {
+        "flake-utils": "flake-utils_4",
+        "nix-gleam": "nix-gleam_2",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798432713,
+        "narHash": "sha256-1J3l/Mq8+MguMrh23q7HGyvXXsO7dYFlMrQVT4gzkf4=",
+        "ref": "refs/heads/main",
+        "rev": "d6896fb495620245bfa8cf108904db90adc3fd1e",
+        "revCount": 10,
+        "type": "git",
+        "url": "https://knot.dragon.luxe/dragon.luxe/nikke-advise-answers"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://knot.dragon.luxe/dragon.luxe/nikke-advise-answers"
+      }
+    },
     "niri": {
       "inputs": {
         "niri-stable": "niri-stable",
@@ -566,6 +606,27 @@
         "owner": "arnarg",
         "repo": "nix-gleam",
         "rev": "347afd30f4d2701d16913f285f430731343cd96f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "arnarg",
+        "repo": "nix-gleam",
+        "type": "github"
+      }
+    },
+    "nix-gleam_2": {
+      "inputs": {
+        "nixpkgs": [
+          "nikke-advise-answers",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1791278312,
+        "narHash": "sha256-FtHNWQ8T+tI9Ce1fdwYb+WHDVFHeBzqsePpf5tYuEX8=",
+        "owner": "arnarg",
+        "repo": "nix-gleam",
+        "rev": "1f381546b732babf13e2d7695cfc1a0d9fecb08e",
         "type": "github"
       },
       "original": {
@@ -953,6 +1014,7 @@
         "home-manager": "home-manager",
         "kosync": "kosync",
         "lazyvim": "lazyvim",
+        "nikke-advise-answers": "nikke-advise-answers",
         "niri": "niri",
         "nix-on-droid": "nix-on-droid",
         "nixarr": "nixarr",
@@ -1079,7 +1141,7 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "systems": "systems_4"
+        "systems": "systems_5"
       },
       "locked": {
         "lastModified": 1792525131,
@@ -1142,6 +1204,21 @@
     },
     "systems_4": {
       "locked": {
+        "lastModified": 1791244623,
+        "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
+    "systems_5": {
+      "locked": {
         "lastModified": 1680978846,
         "narHash": "sha256-Gtqg8b/v49BFDpDetjclCYXm8mAnTrUzR0JnE2nv5aw=",
         "owner": "nix-systems",
@@ -1155,7 +1232,7 @@
         "type": "github"
       }
     },
-    "systems_5": {
+    "systems_6": {
       "locked": {
         "lastModified": 1681028828,
         "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",

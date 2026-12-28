@@ -253,6 +253,12 @@ rec {
       port = 9797;
       reverseProxy = "internal";
     };
+    nikke-advise-answers = {
+      enable = true;
+      hosts = [ "soul-matrix" ];
+      port = 9367;
+      reverseProxy = "external";
+    };
     paperless = {
       enable = true;
       hosts = [ "soul-matrix" ];

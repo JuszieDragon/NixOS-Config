@@ -77,6 +77,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nikke-advise-answers = {
+      # url = "path:/home/justin/Repos/personal/nikke-advise-answers";
+      url = "git+https://knot.dragon.luxe/dragon.luxe/nikke-advise-answers";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     treefmt-nix.url = "github:numtide/treefmt-nix";
 
     tangled.url = "git+https://tangled.org/core";
@@ -118,6 +124,7 @@
       disko,
       home-manager,
       kosync,
+      nikke-advise-answers,
       niri,
       nix-on-droid,
       nixarr,
@@ -225,6 +232,7 @@
             modules = [
               niri.nixosModules.niri
               a2o4-server.nixosModules.default
+              nikke-advise-answers.nixosModules.default
               nixflix.nixosModules.default
 
               {
