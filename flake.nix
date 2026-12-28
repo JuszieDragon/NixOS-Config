@@ -200,6 +200,7 @@
             modules = [
               a2o4-server.nixosModules.default
               kosync.nixosModules.${system}.default
+              nikke-advise-answers.nixosModules.default
               nixarr.nixosModules.default
               tangled.nixosModules.knot-rs
             ]
@@ -232,7 +233,6 @@
             modules = [
               niri.nixosModules.niri
               a2o4-server.nixosModules.default
-              nikke-advise-answers.nixosModules.default
               nixflix.nixosModules.default
 
               {
