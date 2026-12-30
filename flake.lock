@@ -496,11 +496,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798432713,
-        "narHash": "sha256-1J3l/Mq8+MguMrh23q7HGyvXXsO7dYFlMrQVT4gzkf4=",
+        "lastModified": 1798589047,
+        "narHash": "sha256-hDCcejsnVzCAwzI3K3zp5WrtN0vy+p/l7YeDgcORMpc=",
         "ref": "refs/heads/main",
-        "rev": "d6896fb495620245bfa8cf108904db90adc3fd1e",
-        "revCount": 10,
+        "rev": "ea11b95836466278925fd192f7c0fd18936a5128",
+        "revCount": 13,
         "type": "git",
         "url": "https://knot.dragon.luxe/dragon.luxe/nikke-advise-answers"
       },
