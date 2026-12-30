@@ -183,7 +183,10 @@
           nixpkgs.lib.nixosSystem rec {
             system = "x86_64-linux";
 
-            modules = default-modules "night-city" system catalog;
+            modules = [
+                disko.nixosModules.disko
+                ./hosts/night-city/disko.nix
+              ] ++ default-modules "night-city" system catalog;
 
             specialArgs = { inherit inputs catalog; };
           };
@@ -272,11 +275,6 @@
                       meta = (oldAttrs.meta or { }) // {
                         platforms = (oldAttrs.meta.platforms or [ ]) ++ [ "aarch64-linux" ];
                       };
-                    });
-                  })
-                  (_final: prev: {
-                    fex = prev.fex.overrideAttrs (old: {
-                      patches = prev.lib.unique (old.patches or [ ]);
                     });
                   })
                 ];

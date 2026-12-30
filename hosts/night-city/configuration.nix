@@ -26,7 +26,7 @@ in
   boot.loader = {
     systemd-boot.enable = true;
     efi.canTouchEfiVariables = true;
-    grub.device = "/dev/sda";
+    # grub.device = "/dev/sda";
   };
 
   networking = {
