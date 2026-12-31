@@ -24,7 +24,7 @@ rec {
   hostsBase = {
     night-city = {
       isNixos = true;
-      ip = "192.168.1.100";
+      ip = "192.168.1.4";
     };
 
     soul-matrix = {
