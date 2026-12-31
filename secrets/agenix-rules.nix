@@ -40,6 +40,7 @@ list [
   "caddy"
   "forgejo-admin-password"
   "grafana-key"
+  "harmonia"
   "kavita"
   "radicale"
   "radicale-password"

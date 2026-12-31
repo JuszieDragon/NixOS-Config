@@ -107,11 +107,13 @@
       "https://nix-community.cachix.org"
       "https://noctalia.cachix.org"
       "https://cache.nixos.org?priority=10"
+      "https://cache.dragon.luxe?priority=1"
     ];
     extra-trusted-public-keys = [
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+      "cache.dragon.luxe-1:uQkOKz0QECas1J1LpL0B+NQ/JD6wT0lyrVMGovuZ8hE="
     ];
   };
 
@@ -184,9 +186,10 @@
             system = "x86_64-linux";
 
             modules = [
-                disko.nixosModules.disko
-                ./hosts/night-city/disko.nix
-              ] ++ default-modules "night-city" system catalog;
+              disko.nixosModules.disko
+              ./hosts/night-city/disko.nix
+            ]
+            ++ default-modules "night-city" system catalog;
 
             specialArgs = { inherit inputs catalog; };
           };

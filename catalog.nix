@@ -272,6 +272,12 @@ rec {
       reverseProxy = "external";
       module = "tangled";
     };
+    harmonia = {
+      enable = true;
+      hosts = [ "night-city" ];
+      port = 5000;
+      #reverse proxy is self handled
+    };
 
     restic-server = {
       enable = true;
