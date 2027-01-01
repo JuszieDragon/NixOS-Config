@@ -19,10 +19,14 @@ let
       sleep 5
     fi
 
-    ${pkgs.niri}/bin/niri msg output HDMI-A-1 on
-    ${pkgs.niri}/bin/niri msg output DP-1 off
-    ${pkgs.niri}/bin/niri msg output DP-2 off
-    ${pkgs.niri}/bin/niri msg output DP-3 off
+    # ${pkgs.niri}/bin/niri msg output HDMI-A-1 on
+    # ${pkgs.niri}/bin/niri msg output DP-1 off
+    # ${pkgs.niri}/bin/niri msg output DP-2 off
+    # ${pkgs.niri}/bin/niri msg output DP-3 off
+    niri msg output HDMI-A-1 on
+    niri msg output DP-1 off
+    niri msg output DP-2 off
+    niri msg output DP-3 off
 
     for i in {1..5}; do
       if ! ${pkgs.pulseaudio}/bin/pactl set-default-sink alsa_output.pci-0000_03_00.1.hdmi-surround-extra3; then
@@ -67,10 +71,14 @@ let
 
     /run/wrappers/bin/sudo ${pkgs.kbd}/bin/chvt 1
 
-    ${pkgs.niri}/bin/niri msg output HDMI-A-1 off
-    ${pkgs.niri}/bin/niri msg output DP-1 on
-    ${pkgs.niri}/bin/niri msg output DP-2 on
-    ${pkgs.niri}/bin/niri msg output DP-3 on
+    # ${pkgs.niri}/bin/niri msg output HDMI-A-1 off
+    # ${pkgs.niri}/bin/niri msg output DP-1 on
+    # ${pkgs.niri}/bin/niri msg output DP-2 on
+    # ${pkgs.niri}/bin/niri msg output DP-3 on
+    niri msg output HDMI-A-1 off
+    niri msg output DP-1 on
+    niri msg output DP-2 on
+    niri msg output DP-3 on
   '';
 
   steamos-session-select = pkgs.writeShellScriptBin "steamos-session-select" ''
