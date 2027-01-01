@@ -1,5 +1,4 @@
 let
-
   revachol = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHn3vUHi5t6k5W/1P5VdFZtlvZmWbnk/S6qKMXVtBkar";
   #remember agenix uses ~/.ssh by default, not /etc/ssh
   night-city = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGtlt9IOh+D0TKdQNhD2Gjlvkf4zdgguDuYzAj34Vg9g";
@@ -33,6 +32,16 @@ let
         };
       }) files
     );
+  listInSubdir =
+    subDir: files:
+    builtins.listToAttrs (
+      map (name: {
+        name = "${subDir}/${name}.age";
+        value = {
+          publicKeys = keys;
+        };
+      }) files
+    );
 
 in
 list [
@@ -53,14 +62,32 @@ list [
   "vpn"
   "wireguard"
   "yarr"
-
-  "syncthing-gui-password"
-  "eden-syncthing-key"
-  "eden-syncthing-cert"
-  "soul-matrix-syncthing-key"
-  "soul-matrix-syncthing-cert"
-  "revachol-syncthing-key"
-  "revachol-syncthing-cert"
-
   "tangled-knot"
+] // listInSubdir "syncthing" [
+  "gui-password"
+  "eden-key"
+  "eden-cert"
+  "soul-matrix-key"
+  "soul-matrix-cert"
+  "revachol-key"
+  "revachol-cert"
+] // listInSubdir "nixflix" [
+  "sonarr-api-key"
+  "sonarr-password"
+  "radarr-api-key"
+  "radarr-password"
+  "lidarr-api-key"
+  "lidarr-password"
+  "prowlarr-api-key"
+  "prowlarr-password"
+  "jellyfin-justin-password"
+  "jellyfin-api-key"
+  "slskd-password"
+  "slskd-api-key"
+  "soulseek-username"
+  "soulseek-password"
+  "aurral-api-key"
+  "aurral-password"
+  "navidrome-justin-password"
+  "pinchflat-env"
 ]
