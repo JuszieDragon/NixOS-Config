@@ -50,7 +50,7 @@
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
 
     gallery-dl-latest = {
-      url = "git+https://codeberg.org/mikf/gallery-dl?ref=refs/tags/v1.32.7";
+      url = "git+https://codeberg.org/mikf/gallery-dl?ref=refs/tags/v1.32.22";
       flake = false;
     };
 

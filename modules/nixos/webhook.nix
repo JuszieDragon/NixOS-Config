@@ -15,14 +15,10 @@ let
     ${env-vars}
 
     if [ -z "$NIRI_SOCKET" ]; then
-      ${pkgs.niri}/bin/niri-session
+      niri-session
       sleep 5
     fi
 
-    # ${pkgs.niri}/bin/niri msg output HDMI-A-1 on
-    # ${pkgs.niri}/bin/niri msg output DP-1 off
-    # ${pkgs.niri}/bin/niri msg output DP-2 off
-    # ${pkgs.niri}/bin/niri msg output DP-3 off
     niri msg output HDMI-A-1 on
     niri msg output DP-1 off
     niri msg output DP-2 off
@@ -71,10 +67,6 @@ let
 
     /run/wrappers/bin/sudo ${pkgs.kbd}/bin/chvt 1
 
-    # ${pkgs.niri}/bin/niri msg output HDMI-A-1 off
-    # ${pkgs.niri}/bin/niri msg output DP-1 on
-    # ${pkgs.niri}/bin/niri msg output DP-2 on
-    # ${pkgs.niri}/bin/niri msg output DP-3 on
     niri msg output HDMI-A-1 off
     niri msg output DP-1 on
     niri msg output DP-2 on
